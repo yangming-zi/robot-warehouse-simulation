@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>仓库人形机器人工作场景仿真系统 - 3D可视化</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .nav {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .nav h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        .scene-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .scene-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        .scene-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        .scene-card h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.5em;
+        }
+        .scene-card p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: opacity 0.3s ease;
+            font-weight: 600;
+        }
+        .btn:hover {
+            opacity: 0.9;
+        }
+        .features {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .features h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .feature-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .feature-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .gallery {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .gallery h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .gallery-item p {
+            padding: 10px;
+            background: #f8f9fa;
+            text-align: center;
+            font-weight: 600;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            margin-top: 40px;
+        }
+        footer a {
+            color: white;
+            text-decoration: underline;
+        }
+        .controls-info {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        .controls-info strong {
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🤖 仓库人形机器人工作场景仿真系统</h1>
+            <p class="subtitle">多层仓库机器人调度 · 工厂园区生产链路 · 3D交互可视化</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav">
+            <h2>📺 3D场景展示</h2>
+            <p>选择下面的场景进入3D交互页面,体验实时仿真效果</p>
+        </div>
+
+        <div class="scene-grid">
+            <div class="scene-card" onclick="window.open('output/warehouse_3d.html', '_blank')">
+                <h3>🏢 三层仓库场景</h3>
+                <p>标准场景:展示多层仓库中机器人的跨层调度、乘梯、充电等完整流程</p>
+                <div class="controls-info">
+                    <strong>交互操作:</strong><br>
+                    • 左键拖动旋转 | 右键拖动平移<br>
+                    • 滚轮缩放 | 空格播放/暂停<br>
+                    • ← → 单步前进/后退 | V切换视角<br>
+                    • 点击机器人跟随 | 点击事件跳转
+                </div>
+                <a href="output/warehouse_3d.html" class="btn" onclick="event.stopPropagation()">🚀 进入3D场景</a>
+            </div>
+
+            <div class="scene-card" onclick="window.open('output/campus_3d.html', '_blank')">
+                <h3>🏭 工厂园区场景(三建筑)</h3>
+                <p>展示冲压注塑车间、总装车间、检测包装楼三栋建筑的跨建筑物料转运</p>
+                <div class="controls-info">
+                    <strong>场景特色:</strong><br>
+                    • 多建筑协同生产<br>
+                    • 跨建筑物料中继<br>
+                    • 工站实时运行状态
+                </div>
+                <a href="output/campus_3d.html" class="btn" onclick="event.stopPropagation()">🚀 进入3D场景</a>
+            </div>
+
+            <div class="scene-card" onclick="window.open('output/campus_3d_flat.html', '_blank')">
+                <h3>🏭 工厂园区场景(平铺视图)</h3>
+                <p>平铺展示工厂园区各建筑,更清晰地观察每栋楼的运行情况</p>
+                <div class="controls-info">
+                    <strong>视图优势:</strong><br>
+                    • 并排对比各建筑<br>
+                    • 清晰查看细节<br>
+                    • 便于分析流程
+                </div>
+                <a href="output/campus_3d_flat.html" class="btn" onclick="event.stopPropagation()">🚀 进入3D场景</a>
+            </div>
+
+            <div class="scene-card" onclick="window.open('output/campus_3d_orders.html', '_blank')">
+                <h3>📦 订单驱动场景</h3>
+                <p>基于真实订单数据的工厂园区仿真,展示订单全生命周期</p>
+                <div class="controls-info">
+                    <strong>数据特性:</strong><br>
+                    • 真实CSV订单数据<br>
+                    • 订单优先级调度<br>
+                    • 完整生产流程追踪
+                </div>
+                <a href="output/campus_3d_orders.html" class="btn" onclick="event.stopPropagation()">🚀 进入3D场景</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ 系统特性</h2>
+            <div class="feature-list">
+                <div class="feature-item">
+                    <strong>🏗️ 多层建筑支持</strong>
+                    <p>支持任意层数仓库,共享机器人池,全局就近调度</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🚡 智能货梯调度</strong>
+                    <p>多台货梯、优先级调度、排队位管理、防止拥挤</p>
+                </div>
+                <div class="feature-item">
+                    <strong>⚡ 电量管理</strong>
+                    <p>动态电量消耗、低电量充电、电量归零抛锚救援</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🎯 跨层再平衡</strong>
+                    <p>需求趋势分析、积压紧急度评估、动态运力调配</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🚦 碰撞避让</strong>
+                    <p>窄通道排队、迎面冲突处理、自动绕行/让路</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🏭 工厂生产链</strong>
+                    <p>五建筑完整链路:原料→冲压注塑→总装→检测包装→成品</p>
+                </div>
+                <div class="feature-item">
+                    <strong>📊 真实数据接入</strong>
+                    <p>支持CSV订单数据,与随机任务生成器叠加运行</p>
+                </div>
+                <div class="feature-item">
+                    <strong>🎬 多维度可视化</strong>
+                    <p>2D动画、3D交互页面、统计数据、实验记录</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="gallery">
+            <h2>🖼️ 效果展示</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="output/campus5_real_layout.png" alt="五建筑园区布局">
+                    <p>五建筑工厂园区真实布局</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="output/campus_real_layout.png" alt="三建筑园区布局">
+                    <p>三建筑园区真实布局</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="output/concept/concept_1_three_story_warehouse.png" alt="三层仓库概念">
+                    <p>三层仓库概念图</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="output/concept/concept_2_picking_high_shelf.png" alt="高层货架拣选">
+                    <p>高层货架拣选场景</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="output/concept/concept_3_lift_lobby_charging.png" alt="货梯厅与充电站">
+                    <p>货梯厅与充电站布局</p>
+                </div>
+                <div class="gallery-item">
+                    <img src="output/floor1_layout.png" alt="1层布局">
+                    <p>仓库1层布局图</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>📚 文档与代码</h2>
+            <p style="margin-bottom: 20px;">完整的设计文档、源代码和实验记录都在GitHub仓库中:</p>
+            <a href="https://github.com/yangming-zi/robot-warehouse-simulation" class="btn" target="_blank">
+                📖 查看GitHub仓库
+            </a>
+            <a href="https://github.com/yangming-zi/robot-warehouse-simulation/tree/master/docs" class="btn" target="_blank" style="margin-left: 10px;">
+                📄 阅读设计文档
+            </a>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            仓库人形机器人工作场景仿真系统<br>
+            <a href="https://github.com/yangming-zi/robot-warehouse-simulation" target="_blank">GitHub仓库</a> | 
+            <a href="https://github.com/yangming-zi" target="_blank">@yangming-zi</a>
+        </p>
+    </footer>
+</body>
+</html>
