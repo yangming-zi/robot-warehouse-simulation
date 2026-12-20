@@ -1,0 +1,58 @@
+GitHub发布步骤 - 请按顺序执行
+==============================
+
+步骤1: 登录GitHub CLI
+----------------------
+在命令提示符或PowerShell中运行:
+
+    gh auth login
+
+按提示选择:
+  - GitHub.com
+  - HTTPS  
+  - Yes (authenticate Git)
+  - Login with a web browser
+  
+然后复制代码到浏览器完成授权
+
+
+步骤2: 创建仓库并推送
+----------------------
+双击运行: quick-publish.bat
+
+或手动执行命令:
+
+    gh repo create robot-warehouse-simulation --public --source=. --remote=origin --description "仓库人形机器人工作场景仿真系统" --push
+
+
+步骤3: 完善仓库信息 (可选)
+---------------------------
+1. 在GitHub仓库页面点击 "About" 右侧的设置图标
+2. 添加Topics标签:
+   - robotics
+   - simulation
+   - warehouse
+   - python
+   - scheduling
+   - visualization
+   - multi-agent-system
+   - factory-automation
+
+3. 考虑添加LICENSE文件 (如MIT License)
+
+
+如果遇到问题
+------------
+- 检查登录状态: gh auth status
+- 查看仓库列表: gh repo list
+- 重新登录: gh auth logout && gh auth login
+- 手动创建: 访问 https://github.com/new
+
+
+已生成的文件
+------------
+✓ .gitignore - Git忽略规则
+✓ requirements.txt - Python依赖
+✓ PUBLISH_GUIDE.md - 详细发布指南
+✓ quick-publish.bat - 快速发布脚本
+✓ 发布步骤.txt - 本文件
