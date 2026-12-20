@@ -1,0 +1,166 @@
+{
+  "n_seeds": 5,
+  "mass_balance_check_passed": true,
+  "results": [
+    {
+      "stamp_cycles": 28,
+      "inject_cycles": 26,
+      "assembly_cycles": 13,
+      "inspect_cycles": 11,
+      "pack_cycles": 9,
+      "stamp_consumed": {
+        "RM-METAL": 56
+      },
+      "inject_consumed": {
+        "RM-PLASTIC": 52
+      },
+      "assembly_consumed": {
+        "PART-METAL": 28,
+        "PART-PLASTIC": 28
+      },
+      "inspect_consumed": {
+        "BREAKER-WIP": 12
+      },
+      "pack_consumed": {
+        "BREAKER-OK": 9
+      },
+      "inspect_scrapped": 1,
+      "inspect_produced": 10,
+      "overall_yield": 0.321,
+      "n_robots": 18,
+      "total_ticks": 1000,
+      "robot_utilization_mean": 0.757,
+      "pending_at_end": 0,
+      "collision_replans": 573,
+      "tasks_completed": 301
+    },
+    {
+      "stamp_cycles": 22,
+      "inject_cycles": 16,
+      "assembly_cycles": 12,
+      "inspect_cycles": 11,
+      "pack_cycles": 9,
+      "stamp_consumed": {
+        "RM-METAL": 44
+      },
+      "inject_consumed": {
+        "RM-PLASTIC": 32
+      },
+      "assembly_consumed": {
+        "PART-METAL": 24,
+        "PART-PLASTIC": 24
+      },
+      "inspect_consumed": {
+        "BREAKER-WIP": 11
+      },
+      "pack_consumed": {
+        "BREAKER-OK": 9
+      },
+      "inspect_scrapped": 0,
+      "inspect_produced": 11,
+      "overall_yield": 0.409,
+      "n_robots": 18,
+      "total_ticks": 1000,
+      "robot_utilization_mean": 0.789,
+      "pending_at_end": 17,
+      "collision_replans": 603,
+      "tasks_completed": 287
+    },
+    {
+      "stamp_cycles": 9,
+      "inject_cycles": 19,
+      "assembly_cycles": 13,
+      "inspect_cycles": 12,
+      "pack_cycles": 8,
+      "stamp_consumed": {
+        "RM-METAL": 18
+      },
+      "inject_consumed": {
+        "RM-PLASTIC": 38
+      },
+      "assembly_consumed": {
+        "PART-METAL": 26,
+        "PART-PLASTIC": 26
+      },
+      "inspect_consumed": {
+        "BREAKER-WIP": 12
+      },
+      "pack_consumed": {
+        "BREAKER-OK": 8
+      },
+      "inspect_scrapped": 1,
+      "inspect_produced": 11,
+      "overall_yield": 0.889,
+      "n_robots": 18,
+      "total_ticks": 1000,
+      "robot_utilization_mean": 0.786,
+      "pending_at_end": 1,
+      "collision_replans": 523,
+      "tasks_completed": 263
+    },
+    {
+      "stamp_cycles": 14,
+      "inject_cycles": 22,
+      "assembly_cycles": 13,
+      "inspect_cycles": 10,
+      "pack_cycles": 6,
+      "stamp_consumed": {
+        "RM-METAL": 28
+      },
+      "inject_consumed": {
+        "RM-PLASTIC": 46
+      },
+      "assembly_consumed": {
+        "PART-METAL": 26,
+        "PART-PLASTIC": 26
+      },
+      "inspect_consumed": {
+        "BREAKER-WIP": 10
+      },
+      "pack_consumed": {
+        "BREAKER-OK": 6
+      },
+      "inspect_scrapped": 0,
+      "inspect_produced": 10,
+      "overall_yield": 0.429,
+      "n_robots": 18,
+      "total_ticks": 1000,
+      "robot_utilization_mean": 0.492,
+      "pending_at_end": 1,
+      "collision_replans": 329,
+      "tasks_completed": 205
+    },
+    {
+      "stamp_cycles": 18,
+      "inject_cycles": 16,
+      "assembly_cycles": 9,
+      "inspect_cycles": 8,
+      "pack_cycles": 6,
+      "stamp_consumed": {
+        "RM-METAL": 36
+      },
+      "inject_consumed": {
+        "RM-PLASTIC": 32
+      },
+      "assembly_consumed": {
+        "PART-METAL": 18,
+        "PART-PLASTIC": 18
+      },
+      "inspect_consumed": {
+        "BREAKER-WIP": 8
+      },
+      "pack_consumed": {
+        "BREAKER-OK": 6
+      },
+      "inspect_scrapped": 1,
+      "inspect_produced": 7,
+      "overall_yield": 0.333,
+      "n_robots": 18,
+      "total_ticks": 1000,
+      "robot_utilization_mean": 0.688,
+      "pending_at_end": 34,
+      "collision_replans": 463,
+      "tasks_completed": 217
+    }
+  ]
+}

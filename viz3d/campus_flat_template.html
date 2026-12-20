@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>低压电器工厂园区 · 五栋楼同屏立体场景</title>
+<style>
+:root{--bg:#0d1320;--panel:rgba(16,24,40,.88);--line:rgba(255,255,255,.13);--text:#e8edf5;--muted:#93a1b8;--accent:#4aa3ff;--red:#ff5a4d;--green:#46c47d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:13px}
+#view{position:fixed;inset:0}
+#view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.rlab{position:absolute;left:0;top:0;font-size:11px;line-height:1;padding:3px 6px;border-radius:9px;border:1px solid #888;background:rgba(14,20,32,.72);color:#fff;white-space:nowrap;will-change:transform}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px)}
+#head{left:14px;top:14px;width:310px;padding:12px 14px}
+#head h1{margin:0 0 6px;font-size:15px}
+#desc{margin:8px 0 4px;color:var(--muted);line-height:1.55}
+#sumline{color:#cdd8ea;font-size:12px}
+#bldgs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+#bldgs button{background:#1b2640;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font:inherit;cursor:pointer;font-size:11px}
+#bldgs button:hover{background:#26365c}
+#hud{left:50%;top:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;align-items:center;max-width:calc(100vw - 680px);flex-wrap:wrap}
+.chip{padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);white-space:nowrap}
+.chip b{font-size:15px;margin-left:4px}
+.chip.alert{border-color:var(--red);background:rgba(255,90,77,.18);color:#ffd3cf}
+#side{right:14px;top:14px;bottom:78px;width:310px;display:flex;flex-direction:column;overflow:hidden}
+/* 面板按需调出：默认全部收起，顶部只留一排小按钮 */
+body.nohead #head{display:none}
+body.nohelp #help{display:none}
+body.nobar #bar{display:none}
+body.noside2 #side{display:none}
+#panelbar{position:fixed;left:14px;top:14px;z-index:6;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 28px)}
+#panelbar button{background:rgba(27,38,64,.92);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:4px 9px;font:inherit;font-size:12px;cursor:pointer}
+#panelbar button.on{background:#2f6fd0;border-color:#4aa3ff}
+#panelbar button:hover{background:#26365c}
+body.noorders #orders{display:none}
+#orders{left:14px;top:240px;bottom:150px;width:310px;display:flex;flex-direction:column;overflow:hidden}
+#orders h2{margin:0;padding:10px 12px 6px;font-size:13px;color:#cdd8ea}
+#orderpick{padding:0 12px 6px;display:flex;gap:6px;flex-wrap:wrap}
+#orderpick button{background:#1b2640;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:4px 8px;font:inherit;font-size:11px;cursor:pointer}
+#orderpick button.on{background:#2f6fd0;border-color:#4aa3ff}
+#orderpick button.rush{border-color:#ff9f43;color:#ffd9a8}
+#orderinfo{padding:0 12px 10px;overflow:auto;flex:1;line-height:1.7;font-size:12px;color:#cdd8ea}
+#orderinfo .stage{color:#ffd479;font-weight:600}
+#orderinfo .rushtag{color:#ff9f43;font-weight:600;font-size:11px;border:1px solid #ff9f43;border-radius:5px;padding:0 5px;margin-left:6px}
+#orderinfo .bar{height:7px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:4px 0}
+#orderinfo .bar u{display:block;height:100%;background:#46c47d}
+.oblab{position:absolute;left:0;top:0;font-size:12px;line-height:1.5;padding:6px 9px;border-radius:9px;border:1px solid #ffd479;background:rgba(40,46,20,.86);color:#ffe9a8;white-space:nowrap;will-change:transform;text-align:center}
+#side h2{margin:0;padding:10px 12px 6px;font-size:13px;color:#cdd8ea;display:flex;justify-content:space-between;align-items:center}
+#info{padding:0 12px 8px;line-height:1.6;min-height:34px}
+#info a{color:var(--accent);margin-left:8px}
+.muted{color:var(--muted)}
+#rlist{overflow:auto;max-height:36%;padding:0 6px 6px}
+.rrow{display:grid;grid-template-columns:10px 34px 28px 1fr 56px 34px;gap:6px;align-items:center;padding:4px 6px;border-radius:7px;cursor:pointer}
+.rrow:hover{background:rgba(255,255,255,.07)}.rrow.sel{background:rgba(74,163,255,.22)}
+.rrow i{width:9px;height:9px;border-radius:50%;display:block}
+.rrow .bldg{color:#8fd1ff;font-size:10px}
+.rrow small{color:var(--muted);text-align:right}
+.bat{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.bat u{display:block;height:100%}
+#evlist{overflow:auto;flex:1;padding:0 6px 8px}
+.ev{padding:6px 8px;border-radius:7px;cursor:pointer;margin-bottom:3px;border-left:3px solid #666;opacity:.45;line-height:1.5}
+.ev.past{opacity:1}.ev:hover{background:rgba(255,255,255,.07)}
+.ev b{font-size:11px;padding:1px 6px;border-radius:5px;margin-right:6px;background:#444}
+.ev.strand{border-left-color:var(--red)}.ev.strand b{background:#9c2b25}
+.ev.rescue{border-left-color:var(--green)}.ev.rescue b{background:#23724a}
+.ev.charge{border-left-color:#e0a030}.ev.charge b{background:#8a6213}
+.ev .tk{color:var(--muted);font-size:11px}
+#bar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:8px 12px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 340px)}
+#bar button,#bar select,.seg button{background:#1b2640;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:inherit;cursor:pointer}
+#bar button:hover,.seg button:hover{background:#26365c}
+.seg{display:flex;gap:0}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:7px 0 0 7px;margin-left:0}.seg button:last-child{border-radius:0 7px 7px 0}
+.seg button.on{background:#2f6fd0;border-color:#4aa3ff}
+#slider{width:240px}
+#tl{min-width:96px;color:#cdd8ea}
+label.ck{display:flex;gap:5px;align-items:center;color:#cdd8ea;cursor:pointer}
+#help{left:14px;bottom:14px;padding:8px 12px;color:var(--muted);line-height:1.6;max-width:330px}
+#fatal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,12,20,.96);z-index:9;text-align:center;padding:30px}
+#fatal p{font-size:16px;line-height:1.7;max-width:520px}
+@media (max-width:1100px){#hud{max-width:calc(100vw - 340px);top:auto;bottom:84px}#help{display:none}}
+@media (max-width:760px){#bar{max-width:calc(100vw - 20px)}#hud{max-width:calc(100vw - 20px)}#head{width:240px}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="labels"></div>
+
+<div id="panelbar">
+  <button id="tg-head" data-t="nohead">项目说明</button>
+  <button id="tg-side" data-t="noside2">机器人 / 事件</button>
+  <button id="tg-bar" data-t="nobar">播放控制</button>
+  <button id="tg-help" data-t="nohelp">操作提示</button>
+  <button id="tg-orders" data-t="noorders">订单追踪</button>
+</div>
+
+<div id="head" class="panel">
+  <h1>🏭 低压电器工厂园区 · 六栋楼同屏</h1>
+  <div id="desc">同一个场景里一次性展示六栋独立建筑(含办公楼),各自不同装潢、各自的机器人车队,共用一条时间轴同步运行。点下面的楼名可以飞到那栋楼。</div>
+  <div id="sumline"></div>
+  <div id="bldgs">__BLDG_BUTTONS__</div>
+</div>
+
+<div id="hud" class="panel">
+  <span class="chip">已完成任务(合计)<b id="h-done">0</b></span>
+  <span class="chip">待分配(合计)<b id="h-pend">0</b></span>
+  <span class="chip" id="chip-str">抛锚<b id="h-str">0</b> 台</span>
+  <span class="chip" id="chip-queue">生产排队<b id="h-queue">0</b> 张</span>
+</div>
+
+<div id="side" class="panel">
+  <h2>机器人(五栋楼合并列表)</h2>
+  <div id="info"></div>
+  <div id="rlist"></div>
+  <h2>事件时间线 <label class="ck" style="font-weight:400"><input type="checkbox" id="onlykey">仅抛锚/救援</label></h2>
+  <div id="evlist"></div>
+</div>
+
+<div id="orders" class="panel">
+  <h2>订单追踪(全流程方案)</h2>
+  <div id="orderpick"></div>
+  <div id="orderinfo"></div>
+</div>
+
+<div id="bar" class="panel">
+  <button id="play">❚❚ 暂停</button>
+  <input type="range" id="slider" min="0" max="100" step="1" value="0">
+  <span id="tl"></span>
+  <select id="speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+  <span class="seg" id="cams"><button data-c="0" class="on">自由视角</button><button data-c="1">跟随背后</button><button data-c="2">第一人称</button></span>
+  <span class="seg" id="presets"><button data-p="iso">斜视全景</button><button data-p="top">俯视全景</button><button data-p="front">侧视全景</button><button data-p="close">拉近</button></span>
+  <label class="ck"><input type="checkbox" id="xray">透明楼板</label>
+  <label class="ck"><input type="checkbox" id="shadow">阴影</label>
+  <label class="ck"><input type="checkbox" id="fx">特效</label>
+  <label class="ck"><input type="checkbox" id="loop">循环播放</label>
+  <label class="ck"><input type="checkbox" id="queuevis" checked>排队可视化</label>
+</div>
+
+<div id="help" class="panel">
+
+<div id="fatal"><p id="fatal-msg"></p></div>
+
+<script>/*__THREE__*/</script>
+<script type="application/json" id="simdata">__DATA__</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

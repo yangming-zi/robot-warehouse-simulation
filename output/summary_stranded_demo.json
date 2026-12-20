@@ -1,0 +1,303 @@
+{
+  "total_ticks": 480,
+  "tasks_completed": 68,
+  "tasks_completed_by_type": {
+    "inbound_putaway": 32,
+    "outbound_pick": 17,
+    "inter_floor_transfer": 19
+  },
+  "avg_task_duration_ticks": 139.41,
+  "pending_at_end": 162,
+  "robot_utilization": {
+    "H1": 0.979,
+    "H2": 0.767,
+    "H3": 0.898,
+    "H4": 0.792,
+    "H5": 0.806,
+    "H6": 0.719,
+    "H7": 0.365,
+    "H8": 0.848,
+    "H9": 0.713,
+    "H10": 0.896,
+    "H11": 0.9
+  },
+  "total_lift_rides": 37,
+  "robot_final_floor_distribution": {
+    "2": 5,
+    "3": 4,
+    "1": 2
+  },
+  "total_rebalance_relocations": 6,
+  "rebalance_relocations_by_direction": {
+    "3F->2F": 5,
+    "3F->1F": 1
+  },
+  "battery_final_pct": {
+    "H1": 17.0,
+    "H2": 17.2,
+    "H3": 52.2,
+    "H4": 61.6,
+    "H5": 58.2,
+    "H6": 42.2,
+    "H7": 76.9,
+    "H8": 40.2,
+    "H9": 25.1,
+    "H10": 67.1,
+    "H11": 80.4
+  },
+  "total_charge_cycles": 27,
+  "total_charge_trips": 26,
+  "charge_denied_no_slot": 0,
+  "charge_wait_avg_ticks": 0.0,
+  "charge_wait_max_ticks": 0,
+  "idle_park_moves": 5,
+  "stranded_events": 5,
+  "stranded_robot_ticks": 200,
+  "rescues": 5,
+  "tasks_requeued_after_strand": 1,
+  "tasks_failed_after_strand": 1,
+  "collision_replans": 84,
+  "collision_yields": 5,
+  "collision_passes": 0,
+  "rebalance_relocations_log": [
+    {
+      "tick": 60,
+      "robot_id": "H10",
+      "from_floor": 3,
+      "to_floor": 2
+    },
+    {
+      "tick": 100,
+      "robot_id": "H4",
+      "from_floor": 3,
+      "to_floor": 2
+    },
+    {
+      "tick": 160,
+      "robot_id": "H6",
+      "from_floor": 3,
+      "to_floor": 2
+    },
+    {
+      "tick": 260,
+      "robot_id": "H2",
+      "from_floor": 3,
+      "to_floor": 2
+    },
+    {
+      "tick": 260,
+      "robot_id": "H5",
+      "from_floor": 3,
+      "to_floor": 1
+    },
+    {
+      "tick": 320,
+      "robot_id": "H6",
+      "from_floor": 3,
+      "to_floor": 2
+    }
+  ],
+  "charge_trips_log": [
+    {
+      "tick": 90,
+      "robot_id": "H1",
+      "floor": 1
+    },
+    {
+      "tick": 115,
+      "robot_id": "H10",
+      "floor": 2
+    },
+    {
+      "tick": 140,
+      "robot_id": "H3",
+      "floor": 1
+    },
+    {
+      "tick": 145,
+      "robot_id": "H2",
+      "floor": 3
+    },
+    {
+      "tick": 145,
+      "robot_id": "H11",
+      "floor": 3
+    },
+    {
+      "tick": 145,
+      "robot_id": "H5",
+      "floor": 3
+    },
+    {
+      "tick": 165,
+      "robot_id": "H8",
+      "floor": 3
+    },
+    {
+      "tick": 190,
+      "robot_id": "H6",
+      "floor": 2
+    },
+    {
+      "tick": 190,
+      "robot_id": "H9",
+      "floor": 3
+    },
+    {
+      "tick": 195,
+      "robot_id": "H4",
+      "floor": 2
+    },
+    {
+      "tick": 215,
+      "robot_id": "H1",
+      "floor": 1
+    },
+    {
+      "tick": 250,
+      "robot_id": "H10",
+      "floor": 3
+    },
+    {
+      "tick": 255,
+      "robot_id": "H3",
+      "floor": 3
+    },
+    {
+      "tick": 280,
+      "robot_id": "H8",
+      "floor": 2
+    },
+    {
+      "tick": 285,
+      "robot_id": "H5",
+      "floor": 1
+    },
+    {
+      "tick": 290,
+      "robot_id": "H11",
+      "floor": 3
+    },
+    {
+      "tick": 295,
+      "robot_id": "H2",
+      "floor": 2
+    },
+    {
+      "tick": 300,
+      "robot_id": "H9",
+      "floor": 3
+    },
+    {
+      "tick": 330,
+      "robot_id": "H1",
+      "floor": 2
+    },
+    {
+      "tick": 365,
+      "robot_id": "H6",
+      "floor": 2
+    },
+    {
+      "tick": 375,
+      "robot_id": "H8",
+      "floor": 2
+    },
+    {
+      "tick": 390,
+      "robot_id": "H5",
+      "floor": 1
+    },
+    {
+      "tick": 400,
+      "robot_id": "H3",
+      "floor": 3
+    },
+    {
+      "tick": 430,
+      "robot_id": "H7",
+      "floor": 2
+    },
+    {
+      "tick": 440,
+      "robot_id": "H11",
+      "floor": 2
+    },
+    {
+      "tick": 460,
+      "robot_id": "H6",
+      "floor": 2
+    }
+  ],
+  "strand_events_log": [
+    {
+      "tick": 199,
+      "robot_id": "H4",
+      "floor": 2,
+      "task_id": null,
+      "requeued": false
+    },
+    {
+      "tick": 327,
+      "robot_id": "H2",
+      "floor": 2,
+      "task_id": null,
+      "requeued": false
+    },
+    {
+      "tick": 340,
+      "robot_id": "H9",
+      "floor": 3,
+      "task_id": null,
+      "requeued": false
+    },
+    {
+      "tick": 387,
+      "robot_id": "H4",
+      "floor": 3,
+      "task_id": 179,
+      "requeued": false
+    },
+    {
+      "tick": 395,
+      "robot_id": "H10",
+      "floor": 3,
+      "task_id": 196,
+      "requeued": true
+    }
+  ],
+  "rescues_log": [
+    {
+      "tick": 239,
+      "robot_id": "H4",
+      "floor": 2
+    },
+    {
+      "tick": 367,
+      "robot_id": "H2",
+      "floor": 2
+    },
+    {
+      "tick": 380,
+      "robot_id": "H9",
+      "floor": 3
+    },
+    {
+      "tick": 427,
+      "robot_id": "H4",
+      "floor": 3
+    },
+    {
+      "tick": 435,
+      "robot_id": "H10",
+      "floor": 3
+    }
+  ],
+  "failed_tasks_after_strand": [
+    {
+      "task_id": 179,
+      "type": "inbound_putaway"
+    }
+  ],
+  "demo_note": "演示用高耗电场景(每格 0.9),不代表默认参数下的表现"
+}

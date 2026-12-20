@@ -1,0 +1,22 @@
+{
+  "n_orders": 260,
+  "total_outbound": 59,
+  "seeds": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30],
+  "summary": {
+    "fix_comparison": {
+      "legacy": {"tasks_completed_mean": 80.0, "sku_mismatch_mean": 46.27, "sku_mismatch_rate_of_outbound": 0.784},
+      "sku_random": {"tasks_completed_mean": 80.6, "backlogged_mean": 19.6, "fulfilled_after_wait_mean": 12.03, "never_fulfilled_mean": 7.57}
+    },
+    "putaway_comparison_with_background_load": {
+      "random": {"tasks_completed_mean": 79.2, "pending_at_end_mean": 261.33, "collision_replans_mean": 78.13},
+      "abc_min_frac_0.7": {"tasks_completed_mean": 77.13, "pending_at_end_mean": 261.27, "collision_replans_mean": 115.8}
+    },
+    "abc_window_sensitivity_csv_only_no_background": {
+      "min_frac_0.3": {"tasks_completed_mean": 74.5, "collision_replans_mean": 127.9},
+      "min_frac_0.5": {"tasks_completed_mean": 78.2, "collision_replans_mean": 75.8},
+      "min_frac_0.7": {"tasks_completed_mean": 80.1, "collision_replans_mean": 79.7},
+      "min_frac_1.0_equiv_random": {"tasks_completed_mean": 79.3, "collision_replans_mean": 80.0}
+    }
+  },
+  "note": "完整的逐种子原始数据在本次会话的云端临时工作区生成,未导出完整明细到本文件;这里保留的是各组的均值摘要,足以支撑 output/真实数据接入实验记录.md 中的结论。如需逐种子明细,可重新运行 python slotting_sweep.py all。"
+}

@@ -1,0 +1,115 @@
+{
+  "total_ticks": 400,
+  "tasks_completed": 40,
+  "tasks_completed_by_type": {
+    "inbound_putaway": 17,
+    "outbound_pick": 13,
+    "inter_floor_transfer": 10
+  },
+  "avg_task_duration_ticks": 68.7,
+  "pending_at_end": 25,
+  "robot_utilization": {
+    "H1": 0.917,
+    "H2": 0.897,
+    "H3": 0.895,
+    "H4": 0.86,
+    "H5": 0.897,
+    "H6": 0.943,
+    "H7": 0.882,
+    "H8": 0.88
+  },
+  "total_lift_rides": 36,
+  "robot_final_floor_distribution": {
+    "3": 2,
+    "2": 5,
+    "1": 1
+  },
+  "total_rebalance_relocations": 4,
+  "rebalance_relocations_by_direction": {
+    "2F->1F": 1,
+    "3F->2F": 1,
+    "1F->2F": 1,
+    "1F->3F": 1
+  },
+  "battery_final_pct": {
+    "H1": 6.4,
+    "H2": 82.8,
+    "H3": 15.0,
+    "H4": 10.1,
+    "H5": 83.5,
+    "H6": 2.4,
+    "H7": 73.3,
+    "H8": 83.8
+  },
+  "total_charge_cycles": 4,
+  "total_charge_trips": 5,
+  "charge_denied_no_slot": 0,
+  "charge_wait_avg_ticks": 0.0,
+  "charge_wait_max_ticks": 0,
+  "idle_park_moves": 3,
+  "stranded_events": 0,
+  "stranded_robot_ticks": 0,
+  "rescues": 0,
+  "tasks_requeued_after_strand": 0,
+  "tasks_failed_after_strand": 0,
+  "collision_replans": 78,
+  "collision_yields": 2,
+  "collision_passes": 1,
+  "rebalance_relocations_log": [
+    {
+      "tick": 20,
+      "robot_id": "H3",
+      "from_floor": 2,
+      "to_floor": 1
+    },
+    {
+      "tick": 40,
+      "robot_id": "H7",
+      "from_floor": 3,
+      "to_floor": 2
+    },
+    {
+      "tick": 80,
+      "robot_id": "H2",
+      "from_floor": 1,
+      "to_floor": 2
+    },
+    {
+      "tick": 80,
+      "robot_id": "H3",
+      "from_floor": 1,
+      "to_floor": 3
+    }
+  ],
+  "charge_trips_log": [
+    {
+      "tick": 310,
+      "robot_id": "H7",
+      "floor": 1
+    },
+    {
+      "tick": 320,
+      "robot_id": "H8",
+      "floor": 3
+    },
+    {
+      "tick": 325,
+      "robot_id": "H2",
+      "floor": 3
+    },
+    {
+      "tick": 330,
+      "robot_id": "H5",
+      "floor": 3
+    },
+    {
+      "tick": 335,
+      "robot_id": "H6",
+      "floor": 3
+    }
+  ],
+  "strand_events_log": [],
+  "rescues_log": [],
+  "failed_tasks_after_strand": [],
+  "orders_csv_loaded": 20
+}

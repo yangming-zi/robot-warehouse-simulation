@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>仓库人形机器人 · 三层立体场景</title>
+<style>
+:root{--bg:#0d1320;--panel:rgba(16,24,40,.88);--line:rgba(255,255,255,.13);--text:#e8edf5;--muted:#93a1b8;--accent:#4aa3ff;--red:#ff5a4d;--green:#46c47d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:13px}
+#view{position:fixed;inset:0}
+#view canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.rlab{position:absolute;left:0;top:0;font-size:11px;line-height:1;padding:3px 6px;border-radius:9px;border:1px solid #888;background:rgba(14,20,32,.72);color:#fff;white-space:nowrap;will-change:transform}
+.panel{position:fixed;background:var(--panel);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px)}
+#head{left:14px;top:14px;width:290px;padding:12px 14px}
+#head h1{margin:0 0 6px;font-size:15px}
+#head select{background:#1b2640;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font:inherit}
+#desc{margin:8px 0 4px;color:var(--muted);line-height:1.55}
+#sumline{color:#cdd8ea;font-size:12px}
+#hud{left:50%;top:14px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 10px;align-items:center;max-width:calc(100vw - 660px);flex-wrap:wrap}
+.chip{padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.04);white-space:nowrap}
+.chip b{font-size:15px;margin-left:4px}
+.chip.alert{border-color:var(--red);background:rgba(255,90,77,.18);color:#ffd3cf}
+#side{right:14px;top:14px;bottom:78px;width:300px;display:flex;flex-direction:column;overflow:hidden}
+body.noside #side{display:none}
+#side h2{margin:0;padding:10px 12px 6px;font-size:13px;color:#cdd8ea;display:flex;justify-content:space-between;align-items:center}
+#info{padding:0 12px 8px;line-height:1.6;min-height:34px}
+#info a{color:var(--accent);margin-left:8px}
+.muted{color:var(--muted)}
+#rlist{overflow:auto;max-height:36%;padding:0 6px 6px}
+.rrow{display:grid;grid-template-columns:10px 34px 28px 1fr 56px 34px;gap:6px;align-items:center;padding:4px 6px;border-radius:7px;cursor:pointer}
+.rrow:hover{background:rgba(255,255,255,.07)}.rrow.sel{background:rgba(74,163,255,.22)}
+.rrow i{width:9px;height:9px;border-radius:50%;display:block}
+.rrow small{color:var(--muted);text-align:right}
+.bat{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.12);overflow:hidden}
+.bat u{display:block;height:100%}
+#evlist{overflow:auto;flex:1;padding:0 6px 8px}
+.ev{padding:6px 8px;border-radius:7px;cursor:pointer;margin-bottom:3px;border-left:3px solid #666;opacity:.45;line-height:1.5}
+.ev.past{opacity:1}.ev:hover{background:rgba(255,255,255,.07)}
+.ev b{font-size:11px;padding:1px 6px;border-radius:5px;margin-right:6px;background:#444}
+.ev.strand{border-left-color:var(--red)}.ev.strand b{background:#9c2b25}
+.ev.rescue{border-left-color:var(--green)}.ev.rescue b{background:#23724a}
+.ev.reloc{border-left-color:#5aa0ff}.ev.reloc b{background:#2b5ba3}
+.ev.charge{border-left-color:#e0a030}.ev.charge b{background:#8a6213}
+.ev .tk{color:var(--muted);font-size:11px}
+#bar{left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:10px;align-items:center;padding:8px 12px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 340px)}
+#bar button,#bar select,.seg button{background:#1b2640;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 10px;font:inherit;cursor:pointer}
+#bar button:hover,.seg button:hover{background:#26365c}
+.seg{display:flex;gap:0}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:7px 0 0 7px;margin-left:0}.seg button:last-child{border-radius:0 7px 7px 0}
+.seg button.on{background:#2f6fd0;border-color:#4aa3ff}
+#slider{width:240px}
+#tl{min-width:96px;color:#cdd8ea}
+label.ck{display:flex;gap:5px;align-items:center;color:#cdd8ea;cursor:pointer}
+#help{left:14px;bottom:14px;padding:8px 12px;color:var(--muted);line-height:1.6;max-width:330px}
+#sidebtn{position:fixed;right:14px;top:14px;z-index:5;display:none;background:#1b2640;color:var(--text);border:1px solid var(--line);border-radius:7px;padding:5px 10px;cursor:pointer;font:inherit}
+body.noside #sidebtn{display:block}
+#fatal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,12,20,.96);z-index:9;text-align:center;padding:30px}
+#fatal p{font-size:16px;line-height:1.7;max-width:520px}
+@media (max-width:1100px){#hud{max-width:calc(100vw - 340px);top:auto;bottom:84px}#help{display:none}}
+@media (max-width:760px){#side{display:none}#sidebtn{display:block}#bar{max-width:calc(100vw - 20px)}#hud{max-width:calc(100vw - 20px)}#head{width:240px}}
+</style>
+</head>
+<body>
+<div id="view"></div>
+<div id="labels"></div>
+
+<div id="head" class="panel">
+  <h1>🤖 仓库人形机器人 · 三层立体场景</h1>
+  <select id="scn"><option value="stranded">抛锚演示(11 台,480 步)</option><option value="main">标准场景(8 台,400 步)</option></select>
+  <div id="desc"></div>
+  <div id="sumline"></div>
+</div>
+
+<div id="hud" class="panel">
+  <span class="chip">已完成任务<b id="h-done">0</b></span>
+  <span class="chip">待分配<b id="h-pend">0</b></span>
+  <span class="chip" id="chip-str">抛锚<b id="h-str">0</b> 台</span>
+  <span class="chip" id="h-lift"></span>
+</div>
+
+<div id="side" class="panel">
+  <h2>机器人</h2>
+  <div id="info"></div>
+  <div id="rlist"></div>
+  <h2>事件时间线 <label class="ck" style="font-weight:400"><input type="checkbox" id="onlykey">仅抛锚/救援</label></h2>
+  <div id="evlist"></div>
+</div>
+<button id="sidebtn">☰ 面板</button>
+
+<div id="bar" class="panel">
+  <button id="play">❚❚ 暂停</button>
+  <input type="range" id="slider" min="0" max="100" step="1" value="0">
+  <span id="tl"></span>
+  <select id="speed"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select>
+  <span class="seg" id="views"><button data-v="0" class="on">全部楼层</button><button data-v="1">1F</button><button data-v="2">2F</button><button data-v="3">3F</button></span>
+  <span class="seg" id="cams"><button data-c="0" class="on">自由视角</button><button data-c="1">跟随背后</button><button data-c="2">第一人称</button></span>
+  <span class="seg" id="presets"><button data-p="iso">斜视</button><button data-p="top">俯视</button><button data-p="front">侧视</button><button data-p="close">拉近</button></span>
+  <label class="ck">楼层间距<input type="range" id="fh" min="3" max="9" step="0.1" value="4.6" style="width:80px"></label>
+  <label class="ck"><input type="checkbox" id="xray">透明楼板</label>
+  <label class="ck"><input type="checkbox" id="walls">外墙/屋顶</label>
+  <label class="ck"><input type="checkbox" id="shadow">阴影</label>
+  <label class="ck"><input type="checkbox" id="fx">特效</label>
+  <label class="ck"><input type="checkbox" id="loop">循环播放</label>
+</div>
+
+<div id="help" class="panel">左键拖动旋转 · 右键 / Shift+拖动平移 · 滚轮缩放<br>点击机器人跟随 · V 切换视角 · 空格 播放/暂停 · ← → 单步(Shift 十步)<br>点右侧事件可以跳到那一刻</div>
+
+<div id="fatal"><p id="fatal-msg"></p></div>
+
+<script>/*__THREE__*/</script>
+<script type="application/json" id="simdata">__DATA__</script>
+<script>/*__APP__*/</script>
+</body>
+</html>
